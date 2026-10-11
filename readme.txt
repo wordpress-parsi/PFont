@@ -70,10 +70,13 @@ This plugin can connect to one of two font services. Which one is used depends o
 
 == Screenshots ==
 
-1. Font library page
-2. Add new font page
-3. Integrations page
-4. Settings page
+1. The font library: every font previewed in your own text, with a privacy notice and one-click self-hosting for CDN fonts.
+2. The type tester for a single font: weight, size, line height, alignment and right-to-left, plus a size waterfall and copyable CSS.
+3. Block Editor: your fonts appear in Typography → Font for every block.
+4. Classic Editor: your fonts appear in the TinyMCE font menu, previewed in their own typeface.
+5. Add a font from Google Fonts or upload your own WOFF2, WOFF, TTF or OTF files.
+6. Integrations: an honest status for every editor and builder, with the reason when something is not supported.
+7. Settings: load fonts only where they are used, choose Google Fonts or Bunny Fonts, and decide what happens on uninstall.
 
 == Frequently Asked Questions ==
 
