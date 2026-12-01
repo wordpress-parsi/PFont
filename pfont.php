@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PFont
  * Description:       One font library for WordPress. Upload fonts or add Google Fonts once, then pick them from the native font dropdowns of the Classic Editor, Block Editor, Elementor, Astra and supported themes.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            PFont contributors
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PFONT_VERSION', '1.5.0' );
+define( 'PFONT_VERSION', '1.6.0' );
 define( 'PFONT_DB_VERSION', '1.1.0' );
 define( 'PFONT_FILE', __FILE__ );
 define( 'PFONT_PATH', plugin_dir_path( __FILE__ ) );
@@ -65,4 +65,6 @@ require_once PFONT_PATH . 'includes/Autoloader.php';
 \PFont\Autoloader::register();
 
 register_activation_hook( __FILE__, array( 'PFont\Core\Migrations', 'activate' ) );
+register_activation_hook( __FILE__, array( 'PFont\Core\SiteFont', 'unpark' ) );
+register_deactivation_hook( __FILE__, array( 'PFont\Core\SiteFont', 'park' ) );
 add_action( 'plugins_loaded', array( 'PFont\Plugin', 'boot' ), 5 );

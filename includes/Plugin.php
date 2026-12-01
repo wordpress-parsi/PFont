@@ -11,6 +11,7 @@ use PFont\Admin\AdminPage;
 use PFont\Core\FontLoader;
 use PFont\Core\Migrations;
 use PFont\Core\Settings;
+use PFont\Core\SiteFont;
 use PFont\Integrations\IntegrationManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -43,6 +44,7 @@ final class Plugin {
 		Settings::register_hooks();
 		FontLoader::register_hooks();
 		IntegrationManager::register_hooks();
+		SiteFont::register_hooks();
 
 		if ( is_admin() ) {
 			AdminPage::register_hooks();

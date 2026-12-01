@@ -49,6 +49,15 @@ final class HelpView {
 			)
 		);
 		self::item(
+			'site-font',
+			__( 'How do I use a font for my whole site?', 'pfont' ),
+			array(
+				__( 'Open Site font, choose a font for the text and one for the headings, and save. Nothing is changed until you do; a new font in the library is only offered, never applied by itself.', 'pfont' ),
+				__( 'On a block theme the choice is saved in the theme\'s Styles (Appearance → Editor → Styles → Typography), so you can change it there too. On a classic theme PFont adds one small style rule.', 'pfont' ),
+				__( 'Deactivating PFont takes its fonts out of the theme\'s Styles so your theme\'s fonts show again; activating it puts them back.', 'pfont' ),
+			)
+		);
+		self::item(
 			'admin-font',
 			__( 'Can I change the font of the WordPress admin area?', 'pfont' ),
 			array(

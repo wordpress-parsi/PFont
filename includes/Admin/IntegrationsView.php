@@ -8,6 +8,7 @@
 namespace PFont\Admin;
 
 use PFont\Core\FontRegistry;
+use PFont\Integrations\CustomizerAdapter;
 use PFont\Integrations\IntegrationManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -47,7 +48,11 @@ final class IntegrationsView {
 				/* translators: %s: version number. */
 				printf( '<span class="pfont-int__version">%s</span>', esc_html( sprintf( __( 'Version %s', 'pfont' ), $version ) ) );
 			}
-			printf( '</div><p>%s</p></div>', esc_html( (string) $status['message'] ) );
+			printf( '</div><p>%s</p>', esc_html( (string) $status['message'] ) );
+			if ( ! empty( $status['link']['url'] ) ) {
+				printf( '<p class="pfont-int__link"><a href="%1$s">%2$s</a></p>', esc_url( (string) $status['link']['url'] ), esc_html( (string) ( $status['link']['label'] ?? '' ) ) );
+			}
+			echo '</div>';
 			if ( in_array( $state, array( 'active', 'limited' ), true ) ) {
 				printf( '<div class="pfont-int__count"><strong>%1$d</strong>%2$s</div>', (int) $count, esc_html( _n( 'font', 'fonts', $count, 'pfont' ) ) );
 			}
@@ -80,6 +85,10 @@ final class IntegrationsView {
 	private static function render_customizer(): void {
 		$fonts = FontRegistry::all();
 		if ( ! $fonts ) {
+			return;
+		}
+		$customizer = IntegrationManager::for_key( 'customizer' );
+		if ( $customizer instanceof CustomizerAdapter && $customizer->uses_site_editor() ) {
 			return;
 		}
 		AdminPage::section_title( __( 'Theme Customizer fonts', 'pfont' ), __( 'Fonts offered to supported theme Customizers. Kadence lists them; GeneratePress loads them by name.', 'pfont' ) );

@@ -7,6 +7,7 @@
 
 namespace PFont\Integrations;
 
+use PFont\Core\FontRegistry;
 use PFont\Integrations\Customizer\GeneratePressProvider;
 use PFont\Integrations\Customizer\KadenceProvider;
 use PFont\Integrations\Customizer\ThemeProvider;
@@ -45,8 +46,34 @@ final class CustomizerAdapter extends AbstractAdapter {
 	 */
 	public function label(): string {
 		$provider = $this->provider();
-		/* translators: %s: theme name. */
-		return $provider ? sprintf( __( 'Customizer (%s)', 'pfont' ), $provider->label() ) : __( 'Theme Customizer', 'pfont' );
+		if ( $provider ) {
+			/* translators: %s: theme name. */
+			return sprintf( __( 'Customizer (%s)', 'pfont' ), $provider->label() );
+		}
+		if ( $this->uses_site_editor() ) {
+			/* translators: %s: theme name. */
+			return sprintf( __( 'Site Editor (%s)', 'pfont' ), (string) wp_get_theme()->get( 'Name' ) );
+		}
+		return __( 'Theme Customizer', 'pfont' );
+	}
+
+	/**
+	 * Whether the active theme is a block theme without a Customizer provider. Its fonts are set
+	 * in Styles → Typography, which lists the fonts the Block Editor integration adds.
+	 *
+	 * @return bool
+	 */
+	public function uses_site_editor(): bool {
+		return null === $this->provider() && ! IntegrationDetector::astra() && IntegrationDetector::block_theme();
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * On a block theme this is the Block Editor list, because the Site Editor shows those fonts.
+	 */
+	public function fonts(): array {
+		return $this->uses_site_editor() ? FontRegistry::get_fonts_for( 'block_editor' ) : parent::fonts();
 	}
 
 	/**
@@ -140,6 +167,20 @@ final class CustomizerAdapter extends AbstractAdapter {
 		$provider = $this->provider();
 		if ( $provider ) {
 			return $provider->status();
+		}
+		if ( $this->uses_site_editor() ) {
+			return array(
+				'state'   => 'active',
+				'message' => sprintf(
+					/* translators: %s: theme name. */
+					__( '%s is a block theme: choose fonts for the whole site, headings and buttons under Appearance → Editor → Styles → Typography. Every font enabled for the Block Editor is listed there.', 'pfont' ),
+					(string) wp_get_theme()->get( 'Name' )
+				),
+				'link'    => array(
+					'url'   => IntegrationDetector::site_editor_styles_url(),
+					'label' => __( 'Open Styles', 'pfont' ),
+				),
+			);
 		}
 		if ( IntegrationDetector::astra() ) {
 			return array(

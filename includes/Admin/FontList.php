@@ -9,6 +9,7 @@ namespace PFont\Admin;
 
 use PFont\Core\Font;
 use PFont\Core\FontRegistry;
+use PFont\Core\SiteFont;
 use PFont\Fonts\CdnFonts;
 
 defined( 'ABSPATH' ) || exit;
@@ -230,6 +231,11 @@ final class FontList {
 		}
 		if ( ! $font->is_enabled() ) {
 			printf( '<span class="pfont-badge">%s</span>', esc_html__( 'Disabled', 'pfont' ) );
+		}
+		$site_slots = SiteFont::slots_for( $id );
+		if ( $site_slots ) {
+			$site_label = 2 === count( $site_slots ) ? __( 'Site font', 'pfont' ) : ( 'text' === $site_slots[0] ? __( 'Site font: text', 'pfont' ) : __( 'Site font: headings', 'pfont' ) );
+			printf( '<a class="pfont-badge pfont-badge--site" href="%1$s">%2$s</a>', esc_url( AdminPage::url( array( 'tab' => 'site' ) ) ), esc_html( $site_label ) );
 		}
 		printf(
 			'<span class="pfont-font-row__actions"><input type="hidden" name="pfont_ids[]" value="%1$s"><label><span class="screen-reader-text">%2$s</span><input type="checkbox" class="pfont-switch" role="switch" name="pfont_enabled[%1$s]" value="1"%3$s></label>',

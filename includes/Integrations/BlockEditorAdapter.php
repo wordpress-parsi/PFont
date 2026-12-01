@@ -52,7 +52,8 @@ final class BlockEditorAdapter extends AbstractAdapter {
 	 * {@inheritDoc}
 	 */
 	public function register(): void {
-		$this->hook( 'filter', 'wp_theme_json_data_theme', array( $this, 'inject' ) );
+		// Late, so a theme or plugin that replaces the font list earlier does not remove these fonts.
+		$this->hook( 'filter', 'wp_theme_json_data_theme', array( $this, 'inject' ), 100 );
 		$this->hook( 'action', 'enqueue_block_assets', array( $this, 'editor_assets' ) );
 		if ( ! is_admin() ) {
 			$this->hook( 'filter', 'render_block', array( $this, 'detect_block' ), 10, 2 );

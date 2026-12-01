@@ -9,6 +9,7 @@ namespace PFont\Admin;
 
 use PFont\Core\Font;
 use PFont\Core\FontRegistry;
+use PFont\Integrations\CustomizerAdapter;
 use PFont\Integrations\IntegrationManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -388,7 +389,9 @@ final class FontView {
 			$adapter  = IntegrationManager::for_key( $key );
 			$detected = $adapter && $adapter->is_available();
 			$on       = $detected && $font->is_enabled() && ! empty( $font->integrations()[ $key ] );
-			if ( ! $detected ) {
+			if ( $adapter instanceof CustomizerAdapter && $adapter->uses_site_editor() ) {
+				$state = __( 'Block theme: uses the Block Editor list', 'pfont' );
+			} elseif ( ! $detected ) {
 				$state = __( 'Not on this site', 'pfont' );
 			} elseif ( $on ) {
 				$state = __( 'In the font menus', 'pfont' );

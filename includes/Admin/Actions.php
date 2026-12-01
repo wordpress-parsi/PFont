@@ -12,6 +12,7 @@ use PFont\Core\FontRegistry;
 use PFont\Core\FontRepository;
 use PFont\Core\FontValidator;
 use PFont\Core\Settings;
+use PFont\Core\SiteFont;
 use PFont\Fonts\CdnFonts;
 use PFont\Fonts\FontStorage;
 use PFont\Fonts\GoogleFontsDownloader;
@@ -31,7 +32,7 @@ final class Actions {
 	 * Register handlers.
 	 */
 	public static function register_hooks(): void {
-		foreach ( array( 'save_font', 'delete_font', 'add_presets', 'bulk_update' ) as $action ) {
+		foreach ( array( 'save_font', 'delete_font', 'add_presets', 'bulk_update', 'site_font' ) as $action ) {
 			add_action( 'admin_post_pfont_' . $action, array( self::class, $action ) );
 		}
 	}
@@ -107,6 +108,10 @@ final class Actions {
 
 		FontRepository::save( $record );
 		$font = FontRegistry::get_font( $record['id'] );
+		if ( ! $existing ) {
+			SiteFont::suggest( $record['id'] );
+		}
+		self::sync_site_font();
 		if ( $font && 'selfhost' === $after ) {
 			self::self_host( $font );
 		} elseif ( $font && 'unhost' === $after ) {
@@ -146,6 +151,7 @@ final class Actions {
 			if ( Settings::get( 'admin_font' ) === $id ) {
 				Settings::update( array( 'admin_font' => '' ) );
 			}
+			self::sync_site_font();
 			/* translators: %s: font name. */
 			$message = sprintf( __( '“%s” was deleted.', 'pfont' ), $font->name() );
 			AdminPage::notice( 'success', $message );
@@ -166,9 +172,10 @@ final class Actions {
 			if ( ! $preset || FontRegistry::find_by_family( $preset['family'] ) ) {
 				continue;
 			}
+			$new_id = FontRepository::unique_id( $preset['family'] );
 			FontRepository::save(
 				array(
-					'id'       => FontRepository::unique_id( $preset['family'] ),
+					'id'       => $new_id,
 					'name'     => $preset['family'],
 					'family'   => $preset['family'],
 					'fallback' => $preset['fallback'],
@@ -179,6 +186,9 @@ final class Actions {
 					'enabled'  => true,
 				)
 			);
+			if ( ! $added ) {
+				SiteFont::suggest( $new_id );
+			}
 			$added[] = $preset['family'];
 		}
 		if ( $added ) {
@@ -219,7 +229,98 @@ final class Actions {
 			FontRepository::save( array_merge( $font->to_array(), $changes ) );
 		}
 		AdminPage::notice( 'success', __( 'Changes saved.', 'pfont' ) );
+		self::sync_site_font();
 		self::redirect( 'customizer' === $scope ? array( 'tab' => 'integrations' ) : array() );
+	}
+
+	/**
+	 * Site font: save, apply a suggestion, undo or dismiss.
+	 */
+	public static function site_font(): void {
+		self::require_capability();
+		check_admin_referer( 'pfont_site_font' );
+		$op   = isset( $_POST['pfont_op'] ) ? sanitize_key( wp_unslash( $_POST['pfont_op'] ) ) : '';
+		$back = isset( $_POST['pfont_back'] ) ? sanitize_key( wp_unslash( $_POST['pfont_back'] ) ) : 'site';
+		$back = in_array( $back, array( 'site', 'fonts', 'font' ), true ) ? $back : 'site';
+
+		if ( 'suggest' === $op && isset( $_POST['pfont_scope'] ) && 'none' === sanitize_key( wp_unslash( $_POST['pfont_scope'] ) ) ) {
+			$op = 'dismiss';
+		}
+		if ( 'dismiss' === $op ) {
+			SiteFont::dismiss_suggestion();
+			$font = isset( $_POST['pfont_font'] ) ? sanitize_key( wp_unslash( $_POST['pfont_font'] ) ) : '';
+			self::redirect(
+				array(
+					'tab'  => $back,
+					'font' => 'font' === $back ? $font : '',
+				)
+			);
+		}
+
+		if ( 'undo' === $op ) {
+			if ( SiteFont::undo() ) {
+				AdminPage::notice( 'success', __( 'The previous site font is back.', 'pfont' ) );
+			}
+			self::redirect( array( 'tab' => 'site' ) );
+		}
+
+		$choice = array();
+		if ( 'suggest' === $op ) {
+			$font  = isset( $_POST['pfont_font'] ) ? sanitize_key( wp_unslash( $_POST['pfont_font'] ) ) : '';
+			$scope = isset( $_POST['pfont_scope'] ) ? sanitize_key( wp_unslash( $_POST['pfont_scope'] ) ) : 'all';
+			$choice['headings'] = $font;
+			if ( 'headings' !== $scope ) {
+				$choice['text'] = $font;
+			}
+		} else {
+			foreach ( SiteFont::SLOTS as $slot ) {
+				$value = isset( $_POST['pfont_site'][ $slot ] ) ? sanitize_key( wp_unslash( $_POST['pfont_site'][ $slot ] ) ) : 'keep';
+				// "keep" leaves a font that was chosen outside PFont (in Styles) untouched.
+				$choice[ $slot ] = 'keep' === $value ? null : ( 'default' === $value ? '' : $value );
+			}
+		}
+
+		if ( 'check' === $op ) {
+			self::site_font_check( true );
+			self::redirect( array( 'tab' => 'site' ) );
+		}
+
+		if ( SiteFont::apply( $choice ) ) {
+			$message = 'global_styles' === SiteFont::mode()
+				? __( 'Site font saved in your theme\'s Styles. You can also change it under Appearance → Editor → Styles → Typography.', 'pfont' )
+				: __( 'Site font saved.', 'pfont' );
+			AdminPage::notice( 'success', $message );
+		} else {
+			AdminPage::notice( 'info', __( 'Nothing changed.', 'pfont' ) );
+		}
+		self::site_font_check( false );
+		self::redirect( array( 'tab' => 'site' ) );
+	}
+
+	/**
+	 * Check the home page for the site font and report a problem.
+	 *
+	 * @param bool $report_ok Also report success and failed checks.
+	 */
+	private static function site_font_check( bool $report_ok ): void {
+		$result = SiteFont::verify();
+		if ( 'missing' === $result ) {
+			AdminPage::notice( 'warning', __( 'Your home page does not use the site font yet. A caching or optimization plugin, or your host\'s cache, is probably serving an older copy: clear it and check again. If it still does not show, another plugin may be setting the theme\'s fonts; turn on Debug mode under Settings to see which fonts a page loads.', 'pfont' ) );
+		} elseif ( $report_ok && 'ok' === $result ) {
+			AdminPage::notice( 'success', __( 'Checked: your home page uses the site font.', 'pfont' ) );
+		} elseif ( $report_ok ) {
+			AdminPage::notice( 'info', __( 'The home page could not be checked from here (your server blocks requests to itself). Open your site in a private window to see the result.', 'pfont' ) );
+		}
+	}
+
+	/**
+	 * Clear site font slots whose font can no longer be used, and say so.
+	 */
+	private static function sync_site_font(): void {
+		foreach ( SiteFont::sync() as $name ) {
+			/* translators: %s: font name. */
+			AdminPage::notice( 'info', sprintf( __( '“%s” was your site font. Your theme\'s font is used again until you choose another one.', 'pfont' ), $name ) );
+		}
 	}
 
 	/**

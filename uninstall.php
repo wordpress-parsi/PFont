@@ -29,6 +29,8 @@ function pfont_uninstall_site() {
 	if ( ! empty( $settings['delete_settings_on_uninstall'] ) ) {
 		delete_option( 'pfont_fonts' );
 		delete_option( 'pfont_settings' );
+		delete_option( 'pfont_site_font' );
+		delete_option( 'pfont_site_font_parked' );
 		delete_option( 'pfont_db_version' );
 		delete_transient( 'pfont_native_index' );
 		delete_transient( 'pfont_debug_last_load' );

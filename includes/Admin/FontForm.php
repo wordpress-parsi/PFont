@@ -13,6 +13,7 @@ use PFont\Core\FontValidator;
 use PFont\Fonts\CdnFonts;
 use PFont\Fonts\FontStorage;
 use PFont\Helpers\FontHelper;
+use PFont\Integrations\CustomizerAdapter;
 use PFont\Integrations\IntegrationManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -147,7 +148,9 @@ final class FontForm {
 			$adapter  = IntegrationManager::for_key( $key );
 			$detected = $adapter && $adapter->is_available();
 			$version  = $detected ? $adapter->version() : '';
-			if ( ! $detected ) {
+			if ( $adapter instanceof CustomizerAdapter && $adapter->uses_site_editor() ) {
+				$desc = __( 'Block theme: it uses the Block Editor fonts in Styles → Typography', 'pfont' );
+			} elseif ( ! $detected ) {
 				$desc = __( 'Not detected on this site', 'pfont' );
 			} elseif ( preg_match( '/^\d+(\.\d+)+/', $version ) ) {
 				/* translators: %s: version number. */

@@ -351,4 +351,16 @@
 
 		reset();
 	}
+	// Site font: live preview of the chosen fonts.
+	document.addEventListener( 'change', function ( event ) {
+		var select = event.target.closest( '[data-pfont-site-slot]' );
+		if ( ! select ) {
+			return;
+		}
+		var option = select.options[ select.selectedIndex ];
+		var stack = option ? option.getAttribute( 'data-stack' ) || '' : '';
+		all( '[data-pfont-site-preview="' + select.getAttribute( 'data-pfont-site-slot' ) + '"]' ).forEach( function ( node ) {
+			node.style.fontFamily = stack;
+		} );
+	} );
 }() );

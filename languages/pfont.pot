@@ -2,16 +2,16 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PFont 1.5.0\n"
+"Project-Id-Version: PFont 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pfont\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-25T21:27:18+00:00\n"
+"POT-Creation-Date: 2026-10-12T00:02:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: pfont\n"
 
 #. Plugin Name of the plugin
@@ -29,69 +29,95 @@ msgstr ""
 msgid "PFont contributors"
 msgstr ""
 
-#: includes/Admin/Actions.php:44
+#: includes/Admin/Actions.php:45
 msgid "You are not allowed to manage fonts."
 msgstr ""
 
-#: includes/Admin/Actions.php:89
+#: includes/Admin/Actions.php:90
 msgid "Upload at least one font file (WOFF2 is recommended)."
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/Actions.php:117
-#, php-format
+#: includes/Admin/Actions.php:122
 msgid "“%s” was saved."
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/Actions.php:150
-#, php-format
+#: includes/Admin/Actions.php:156
 msgid "“%s” was deleted."
 msgstr ""
 
 #. translators: %s: comma-separated font names.
-#: includes/Admin/Actions.php:186
-#, php-format
+#: includes/Admin/Actions.php:196
 msgid "Added: %s. They load from the CDN until you open a font and choose “Host on this server”."
 msgstr ""
 
-#: includes/Admin/Actions.php:188
+#: includes/Admin/Actions.php:198
 msgid "Nothing was added."
 msgstr ""
 
-#: includes/Admin/Actions.php:220
+#: includes/Admin/Actions.php:231
 msgid "Changes saved."
 msgstr ""
 
+#: includes/Admin/Actions.php:262
+msgid "The previous site font is back."
+msgstr ""
+
+#: includes/Admin/Actions.php:290
+msgid "Site font saved in your theme's Styles. You can also change it under Appearance → Editor → Styles → Typography."
+msgstr ""
+
+#: includes/Admin/Actions.php:291
+msgid "Site font saved."
+msgstr ""
+
+#: includes/Admin/Actions.php:294
+msgid "Nothing changed."
+msgstr ""
+
+#: includes/Admin/Actions.php:308
+msgid "Your home page does not use the site font yet. A caching or optimization plugin, or your host's cache, is probably serving an older copy: clear it and check again. If it still does not show, another plugin may be setting the theme's fonts; turn on Debug mode under Settings to see which fonts a page loads."
+msgstr ""
+
+#: includes/Admin/Actions.php:310
+msgid "Checked: your home page uses the site font."
+msgstr ""
+
+#: includes/Admin/Actions.php:312
+msgid "The home page could not be checked from here (your server blocks requests to itself). Open your site in a private window to see the result."
+msgstr ""
+
+#. translators: %s: font name.
+#: includes/Admin/Actions.php:322
+msgid "“%s” was your site font. Your theme's font is used again until you choose another one."
+msgstr ""
+
 #. translators: 1: font name, 2: number of files.
-#: includes/Admin/Actions.php:255
-#, php-format
+#: includes/Admin/Actions.php:357
 msgid "“%1$s” is now served from your server (%2$d files, no third-party requests)."
 msgstr ""
 
 #. translators: %s: Google family name.
-#: includes/Admin/Actions.php:267
-#, php-format
+#: includes/Admin/Actions.php:369
 msgid "Rename the CSS family back to “%s” before switching to the CDN."
 msgstr ""
 
-#: includes/Admin/Actions.php:283
+#: includes/Admin/Actions.php:385
 msgid "Switched back to the CDN and removed the local copies."
 msgstr ""
 
-#: includes/Admin/Actions.php:297
+#: includes/Admin/Actions.php:399
 msgid "The font service could not be reached to verify this font. It was saved anyway."
 msgstr ""
 
 #. translators: %s: family.
-#: includes/Admin/Actions.php:302
-#, php-format
+#: includes/Admin/Actions.php:404
 msgid "The font service rejected “%s” with the selected weights or styles. Check the exact name and the available weights on fonts.google.com."
 msgstr ""
 
 #. translators: %d: HTTP status.
-#: includes/Admin/Actions.php:306
-#, php-format
+#: includes/Admin/Actions.php:408
 msgid "The font service answered with HTTP %d, so the font could not be verified. It was saved anyway."
 msgstr ""
 
@@ -99,176 +125,182 @@ msgstr ""
 msgid "Fonts"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:193
-#: includes/Admin/FontForm.php:50
-#: includes/Admin/FontForm.php:82
-#: includes/Admin/FontView.php:92
-#: includes/Admin/FontView.php:149
+#: includes/Admin/AdminPage.php:199
+#: includes/Admin/FontForm.php:51
+#: includes/Admin/FontForm.php:83
+#: includes/Admin/FontView.php:93
+#: includes/Admin/FontView.php:150
 msgid "Library"
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/AdminPage.php:194
-#: includes/Admin/FontForm.php:78
+#: includes/Admin/AdminPage.php:200
+#: includes/Admin/FontForm.php:79
+#: includes/Admin/SiteFontView.php:32
 msgid "Add new font"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:195
-#: includes/Admin/IntegrationsView.php:24
+#: includes/Admin/AdminPage.php:201
+#: includes/Admin/FontList.php:237
+#: includes/Admin/SiteFontView.php:25
+#: includes/Admin/SiteFontView.php:177
+msgid "Site font"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:202
+#: includes/Admin/IntegrationsView.php:25
 msgid "Integrations"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:196
-#: includes/Admin/AdminPage.php:335
+#: includes/Admin/AdminPage.php:203
+#: includes/Admin/AdminPage.php:342
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:199
+#: includes/Admin/AdminPage.php:206
 #: includes/Admin/DebugPanel.php:28
 msgid "Debug"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:203
+#: includes/Admin/AdminPage.php:210
 msgid "PFont sections"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:208
+#: includes/Admin/AdminPage.php:215
 #: includes/Admin/HelpView.php:21
 msgid "Help"
 msgstr ""
 
 #. translators: %s: plugin version.
 #. translators: %s: version number.
-#: includes/Admin/AdminPage.php:211
-#: includes/Admin/IntegrationsView.php:48
-#, php-format
+#: includes/Admin/AdminPage.php:218
+#: includes/Admin/IntegrationsView.php:49
 msgid "Version %s"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:335
+#: includes/Admin/AdminPage.php:342
 msgid "How fonts load on your site, and what happens when the plugin is deleted."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:339
-#: includes/Admin/FontForm.php:171
+#: includes/Admin/AdminPage.php:346
+#: includes/Admin/FontForm.php:174
 msgid "Loading"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:340
+#: includes/Admin/AdminPage.php:347
 msgid "Load CDN fonts"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:341
+#: includes/Admin/AdminPage.php:348
 msgid "Only on pages that use them"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:341
+#: includes/Admin/AdminPage.php:348
 msgid "Recommended. Elementor and Astra report exactly which fonts a page uses; for other editors the font name is found in the page content and settings."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:342
+#: includes/Admin/AdminPage.php:349
 msgid "On every page"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:342
+#: includes/Admin/AdminPage.php:349
 msgid "Only for troubleshooting a font that does not show up."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:343
+#: includes/Admin/AdminPage.php:350
 msgid "Font CDN"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:347
+#: includes/Admin/AdminPage.php:354
 msgid "Bunny Fonts is an EU-based alternative with the same fonts. Hosting fonts on your own server is the most private option."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:348
+#: includes/Admin/AdminPage.php:355
 msgid "Connect to the CDN early"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:348
+#: includes/Admin/AdminPage.php:355
 msgid "Adds a preconnect hint on pages that use a CDN font, so text appears sooner."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:351
+#: includes/Admin/AdminPage.php:358
 msgid "Editors"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:353
+#: includes/Admin/AdminPage.php:360
 msgid "Font menu in the Classic Editor"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:353
+#: includes/Admin/AdminPage.php:360
 msgid "Adds the font dropdown to the second toolbar row when it is missing."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:356
+#: includes/Admin/AdminPage.php:363
 msgid "WordPress admin"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:356
+#: includes/Admin/AdminPage.php:363
 msgid "Use one of your fonts for the dashboard screens and the toolbar. Visitors never see this."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:359
+#: includes/Admin/AdminPage.php:366
 msgid "When the plugin is deleted"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:359
+#: includes/Admin/AdminPage.php:366
 msgid "Both options are off by default, so nothing is lost by accident."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:361
+#: includes/Admin/AdminPage.php:368
 msgid "Delete font files"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:361
+#: includes/Admin/AdminPage.php:368
 msgid "Removes the folder wp-content/uploads/pfont."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:362
+#: includes/Admin/AdminPage.php:369
 msgid "Delete the font library and settings"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:362
+#: includes/Admin/AdminPage.php:369
 msgid "Removes every font entry and these settings from the database."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:365
+#: includes/Admin/AdminPage.php:372
 msgid "Troubleshooting"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:367
+#: includes/Admin/AdminPage.php:374
 msgid "Debug mode"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:367
+#: includes/Admin/AdminPage.php:374
 msgid "Shows the Debug page and records which fonts the last front-end page loaded."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:370
+#: includes/Admin/AdminPage.php:377
 msgid "Save settings"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:383
+#: includes/Admin/AdminPage.php:390
 msgid "Admin area font"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:385
+#: includes/Admin/AdminPage.php:392
 msgid "WordPress default"
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/AdminPage.php:393
-#, php-format
+#: includes/Admin/AdminPage.php:400
 msgid "%s (disabled, not applied)"
 msgstr ""
 
-#: includes/Admin/AdminPage.php:396
+#: includes/Admin/AdminPage.php:403
 msgid "Icons, code fields and the content you edit keep their own fonts. Only enabled fonts are listed."
 msgstr ""
 
-#: includes/Admin/AdminPage.php:398
+#: includes/Admin/AdminPage.php:405
 msgid "This font loads from a CDN on every admin screen; host it on this server to avoid that request."
 msgstr ""
 
@@ -316,649 +348,648 @@ msgstr ""
 msgid "Nothing recorded yet. Visit a page that uses a font."
 msgstr ""
 
-#: includes/Admin/FontForm.php:50
-#: includes/Admin/FontView.php:92
+#: includes/Admin/FontForm.php:51
+#: includes/Admin/FontView.php:93
 msgid "Font not found"
 msgstr ""
 
-#: includes/Admin/FontForm.php:50
-#: includes/Admin/FontView.php:92
+#: includes/Admin/FontForm.php:51
+#: includes/Admin/FontView.php:93
 msgid "It may have been deleted."
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/FontForm.php:78
-#, php-format
+#: includes/Admin/FontForm.php:79
 msgid "Edit %s"
 msgstr ""
 
-#: includes/Admin/FontForm.php:79
+#: includes/Admin/FontForm.php:80
 msgid "Changes apply everywhere this font is used."
 msgstr ""
 
-#: includes/Admin/FontForm.php:79
+#: includes/Admin/FontForm.php:80
 msgid "Choose a Google font or upload your own files."
 msgstr ""
 
-#: includes/Admin/FontForm.php:88
+#: includes/Admin/FontForm.php:89
 msgid "Save"
 msgstr ""
 
-#: includes/Admin/FontForm.php:90
-#: includes/Admin/FontView.php:334
+#: includes/Admin/FontForm.php:91
+#: includes/Admin/FontView.php:335
 msgid "Source"
 msgstr ""
 
-#: includes/Admin/FontForm.php:92
+#: includes/Admin/FontForm.php:93
 msgid "Google Fonts"
 msgstr ""
 
-#: includes/Admin/FontForm.php:92
+#: includes/Admin/FontForm.php:93
 msgid "Pick a Google font. You can host it on this server later with one click."
 msgstr ""
 
-#: includes/Admin/FontForm.php:93
+#: includes/Admin/FontForm.php:94
 msgid "Upload custom font"
 msgstr ""
 
-#: includes/Admin/FontForm.php:93
+#: includes/Admin/FontForm.php:94
 msgid "Use your own WOFF2, WOFF, TTF or OTF files."
 msgstr ""
 
-#: includes/Admin/FontForm.php:96
+#: includes/Admin/FontForm.php:97
 msgid "Font"
 msgstr ""
 
-#: includes/Admin/FontForm.php:97
+#: includes/Admin/FontForm.php:98
 msgid "Google font"
 msgstr ""
 
-#: includes/Admin/FontForm.php:97
+#: includes/Admin/FontForm.php:98
 msgid "Another Google font (type its exact name below)"
 msgstr ""
 
-#: includes/Admin/FontForm.php:109
+#: includes/Admin/FontForm.php:110
 msgid "Display name"
 msgstr ""
 
-#: includes/Admin/FontForm.php:109
+#: includes/Admin/FontForm.php:110
 msgid "Shown in font menus."
 msgstr ""
 
-#: includes/Admin/FontForm.php:110
+#: includes/Admin/FontForm.php:111
 msgid "CSS font family"
 msgstr ""
 
-#: includes/Admin/FontForm.php:110
+#: includes/Admin/FontForm.php:111
 msgid "The exact name written into CSS. For your own copy of a font that Elementor or Astra already list, use an alias such as “Vazirmatn Local”."
 msgstr ""
 
-#: includes/Admin/FontForm.php:111
+#: includes/Admin/FontForm.php:112
 msgid "Fallback"
 msgstr ""
 
-#: includes/Admin/FontForm.php:111
+#: includes/Admin/FontForm.php:112
 msgid "Shown while the font loads, for example “Tahoma, sans-serif”."
 msgstr ""
 
-#: includes/Admin/FontForm.php:115
+#: includes/Admin/FontForm.php:116
 msgid "Weights and styles"
 msgstr ""
 
-#: includes/Admin/FontForm.php:115
+#: includes/Admin/FontForm.php:116
 msgid "For variable fonts, two or more weights download the same file as the full range. Unsupported combinations are rejected when you save."
 msgstr ""
 
-#: includes/Admin/FontForm.php:116
-#: includes/Admin/FontView.php:335
+#: includes/Admin/FontForm.php:117
+#: includes/Admin/FontView.php:336
 msgid "Weights"
 msgstr ""
 
-#: includes/Admin/FontForm.php:120
-#: includes/Admin/FontView.php:181
-#: includes/Admin/FontView.php:336
+#: includes/Admin/FontForm.php:121
+#: includes/Admin/FontView.php:182
+#: includes/Admin/FontView.php:337
 msgid "Styles"
 msgstr ""
 
-#: includes/Admin/FontForm.php:126
-#: includes/Admin/FontForm.php:280
-#: includes/Admin/FontView.php:201
-#: includes/Admin/FontView.php:235
-#: includes/Admin/FontView.php:330
+#: includes/Admin/FontForm.php:127
+#: includes/Admin/FontForm.php:283
+#: includes/Admin/FontView.php:202
+#: includes/Admin/FontView.php:236
+#: includes/Admin/FontView.php:331
 msgid "Italic"
 msgstr ""
 
-#: includes/Admin/FontForm.php:126
-#: includes/Admin/FontForm.php:279
-#: includes/Admin/FontView.php:330
+#: includes/Admin/FontForm.php:127
+#: includes/Admin/FontForm.php:282
+#: includes/Admin/FontView.php:331
 msgid "Normal"
 msgstr ""
 
-#: includes/Admin/FontForm.php:132
-#: includes/Admin/FontForm.php:226
-#: includes/Admin/FontView.php:338
+#: includes/Admin/FontForm.php:133
+#: includes/Admin/FontForm.php:229
+#: includes/Admin/FontView.php:339
 msgid "Files"
 msgstr ""
 
 #. translators: %s: size limit.
-#: includes/Admin/FontForm.php:134
-#, php-format
+#: includes/Admin/FontForm.php:135
 msgid "One row per weight and style. WOFF2 is best; the real format is read from the file contents, not the name. Limit: %s per file."
 msgstr ""
 
-#: includes/Admin/FontForm.php:144
-#: includes/Admin/FontView.php:386
+#: includes/Admin/FontForm.php:145
+#: includes/Admin/FontView.php:387
 msgid "Where it appears"
 msgstr ""
 
-#: includes/Admin/FontForm.php:144
+#: includes/Admin/FontForm.php:145
 msgid "Turn a place off to keep this font out of its font menus."
 msgstr ""
 
-#: includes/Admin/FontForm.php:151
+#: includes/Admin/FontForm.php:152
+msgid "Block theme: it uses the Block Editor fonts in Styles → Typography"
+msgstr ""
+
+#: includes/Admin/FontForm.php:154
 msgid "Not detected on this site"
 msgstr ""
 
 #. translators: %s: version number.
-#: includes/Admin/FontForm.php:154
-#, php-format
+#: includes/Admin/FontForm.php:157
 msgid "Detected, version %s"
 msgstr ""
 
-#: includes/Admin/FontForm.php:156
+#: includes/Admin/FontForm.php:159
 msgid "Detected"
 msgstr ""
 
-#: includes/Admin/FontForm.php:172
+#: includes/Admin/FontForm.php:175
 msgid "Text while the font loads"
 msgstr ""
 
-#: includes/Admin/FontForm.php:176
+#: includes/Admin/FontForm.php:179
 msgid "“swap” shows text at once in the fallback font, then switches to this font."
 msgstr ""
 
-#: includes/Admin/FontForm.php:177
-#: includes/Admin/FontView.php:155
+#: includes/Admin/FontForm.php:180
+#: includes/Admin/FontView.php:156
 msgid "Enabled"
 msgstr ""
 
-#: includes/Admin/FontForm.php:177
+#: includes/Admin/FontForm.php:180
 msgid "Turn off to hide the font everywhere without deleting it."
 msgstr ""
 
-#: includes/Admin/FontForm.php:181
+#: includes/Admin/FontForm.php:184
 msgid "Cancel"
 msgstr ""
 
-#: includes/Admin/FontForm.php:182
-#: includes/Admin/FontList.php:208
+#: includes/Admin/FontForm.php:185
+#: includes/Admin/FontList.php:209
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/FontForm.php:182
+#: includes/Admin/FontForm.php:185
 msgid "Add font"
 msgstr ""
 
-#: includes/Admin/FontForm.php:193
+#: includes/Admin/FontForm.php:196
 msgid "Hosting"
 msgstr ""
 
-#: includes/Admin/FontForm.php:199
-#: includes/Admin/FontList.php:72
+#: includes/Admin/FontForm.php:202
+#: includes/Admin/FontList.php:73
 msgid "Hosted on this server"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/Admin/FontForm.php:201
-#, php-format
+#: includes/Admin/FontForm.php:204
 msgid "Downloaded %s. Visitors never contact the font service."
 msgstr ""
 
-#: includes/Admin/FontForm.php:202
+#: includes/Admin/FontForm.php:205
 msgid "Switch back to the CDN"
 msgstr ""
 
-#: includes/Admin/FontForm.php:207
+#: includes/Admin/FontForm.php:210
 msgid "Loaded from the CDN"
 msgstr ""
 
-#: includes/Admin/FontForm.php:208
+#: includes/Admin/FontForm.php:211
 msgid "Hosting it here removes third-party requests (GDPR) and allows an alias name."
 msgstr ""
 
-#: includes/Admin/FontForm.php:209
-#: includes/Admin/FontList.php:152
+#: includes/Admin/FontForm.php:212
+#: includes/Admin/FontList.php:153
 msgid "Host on this server"
 msgstr ""
 
-#: includes/Admin/FontForm.php:224
-#: includes/Admin/FontForm.php:271
-#: includes/Admin/FontView.php:183
+#: includes/Admin/FontForm.php:227
+#: includes/Admin/FontForm.php:274
+#: includes/Admin/FontView.php:184
 msgid "Weight"
 msgstr ""
 
-#: includes/Admin/FontForm.php:225
-#: includes/Admin/FontForm.php:278
+#: includes/Admin/FontForm.php:228
+#: includes/Admin/FontForm.php:281
 msgid "Style"
 msgstr ""
 
-#: includes/Admin/FontForm.php:227
+#: includes/Admin/FontForm.php:230
 msgid "Replace or add formats"
 msgstr ""
 
-#: includes/Admin/FontForm.php:228
-#: includes/Admin/FontList.php:252
+#: includes/Admin/FontForm.php:231
+#: includes/Admin/FontList.php:258
 msgid "Delete"
 msgstr ""
 
-#: includes/Admin/FontForm.php:245
+#: includes/Admin/FontForm.php:248
 msgid "remove"
 msgstr ""
 
 #. translators: %s: weight-style key.
-#: includes/Admin/FontForm.php:252
-#, php-format
+#: includes/Admin/FontForm.php:255
 msgid "Delete %s"
 msgstr ""
 
-#: includes/Admin/FontForm.php:258
+#: includes/Admin/FontForm.php:261
 msgid "Add weights"
 msgstr ""
 
-#: includes/Admin/FontForm.php:262
+#: includes/Admin/FontForm.php:265
 msgid "Add another weight"
 msgstr ""
 
-#: includes/Admin/FontForm.php:281
+#: includes/Admin/FontForm.php:284
 msgid "Remove row"
 msgstr ""
 
-#: includes/Admin/FontList.php:28
+#: includes/Admin/FontList.php:29
 msgid "Classic Editor"
 msgstr ""
 
-#: includes/Admin/FontList.php:29
+#: includes/Admin/FontList.php:30
 msgid "Block Editor"
 msgstr ""
 
-#. translators: %s: theme name.
-#: includes/Admin/FontList.php:32
-#: includes/Integrations/CustomizerAdapter.php:49
+#: includes/Admin/FontList.php:33
+#: includes/Integrations/CustomizerAdapter.php:57
 msgid "Theme Customizer"
 msgstr ""
 
-#: includes/Admin/FontList.php:43
+#: includes/Admin/FontList.php:44
 msgid "تمام افراد بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند."
 msgstr ""
 
-#: includes/Admin/FontList.php:44
+#: includes/Admin/FontList.php:45
 msgid "All human beings are born free and equal in dignity and rights."
 msgstr ""
 
-#: includes/Admin/FontList.php:69
+#: includes/Admin/FontList.php:70
 msgid "Uploaded files"
 msgstr ""
 
 #. translators: %s: font service name.
-#: includes/Admin/FontList.php:75
-#, php-format
+#: includes/Admin/FontList.php:76
 msgid "%s (CDN)"
 msgstr ""
 
 #. translators: 1: lightest weight, 2: boldest weight.
-#: includes/Admin/FontList.php:89
-#, php-format
+#: includes/Admin/FontList.php:90
 msgid "Variable %1$d–%2$d"
 msgstr ""
 
 #. translators: %s: comma-separated weights.
-#: includes/Admin/FontList.php:92
-#, php-format
+#: includes/Admin/FontList.php:93
 msgid "Weight %s"
 msgid_plural "Weights %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/FontList.php:115
+#: includes/Admin/FontList.php:116
 msgid "Font library"
 msgstr ""
 
-#: includes/Admin/FontList.php:115
+#: includes/Admin/FontList.php:116
 msgid "Fonts here appear in the editors and builders you choose. Each page loads only the fonts it uses."
 msgstr ""
 
-#: includes/Admin/FontList.php:147
+#: includes/Admin/FontList.php:148
 msgid "Privacy"
 msgstr ""
 
 #. translators: %d: number of fonts.
-#: includes/Admin/FontList.php:149
-#, php-format
+#: includes/Admin/FontList.php:150
 msgid "%d font loads from a third-party CDN, which receives your visitors’ IP addresses."
 msgid_plural "%d fonts load from a third-party CDN, which receives your visitors’ IP addresses."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/FontList.php:175
-#: includes/Admin/FontList.php:177
+#: includes/Admin/FontList.php:176
+#: includes/Admin/FontList.php:178
 msgid "Search fonts"
 msgstr ""
 
-#: includes/Admin/FontList.php:178
-#: includes/Admin/FontView.php:108
+#: includes/Admin/FontList.php:179
+#: includes/Admin/FontView.php:109
 msgid "Preview text"
 msgstr ""
 
-#: includes/Admin/FontList.php:178
+#: includes/Admin/FontList.php:179
 msgid "Type your own preview text"
 msgstr ""
 
-#: includes/Admin/FontList.php:181
+#: includes/Admin/FontList.php:182
 msgid "Writing system"
 msgstr ""
 
-#: includes/Admin/FontList.php:182
+#: includes/Admin/FontList.php:183
 msgid "Automatic script"
 msgstr ""
 
-#: includes/Admin/FontList.php:183
-#: includes/Admin/FontView.php:110
+#: includes/Admin/FontList.php:184
+#: includes/Admin/FontView.php:111
 msgid "Persian"
 msgstr ""
 
-#: includes/Admin/FontList.php:184
-#: includes/Admin/FontView.php:112
+#: includes/Admin/FontList.php:185
+#: includes/Admin/FontView.php:113
 msgid "Latin"
 msgstr ""
 
-#: includes/Admin/FontList.php:186
+#: includes/Admin/FontList.php:187
 msgid "Preview size"
 msgstr ""
 
 #. translators: 1: fonts shown, 2: fonts in the library.
-#: includes/Admin/FontList.php:193
-#: includes/Admin/FontList.php:200
-#, php-format
+#: includes/Admin/FontList.php:194
+#: includes/Admin/FontList.php:201
 msgid "%1$s of %2$s font"
 msgid_plural "%1$s of %2$s fonts"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: fonts shown, 2: fonts in the library.
-#: includes/Admin/FontList.php:195
-#, php-format
+#: includes/Admin/FontList.php:196
 msgid "%1$s of %2$s fonts"
 msgstr ""
 
-#: includes/Admin/FontList.php:203
+#: includes/Admin/FontList.php:204
 msgid "How loading works"
 msgstr ""
 
-#: includes/Admin/FontList.php:207
+#: includes/Admin/FontList.php:208
 msgid "No fonts match your search."
 msgstr ""
 
-#: includes/Admin/FontList.php:232
-#: includes/Admin/FontView.php:155
+#: includes/Admin/FontList.php:233
+#: includes/Admin/FontView.php:156
 msgid "Disabled"
 msgstr ""
 
+#: includes/Admin/FontList.php:237
+msgid "Site font: text"
+msgstr ""
+
+#: includes/Admin/FontList.php:237
+msgid "Site font: headings"
+msgstr ""
+
 #. translators: %s: font name.
-#: includes/Admin/FontList.php:238
-#, php-format
+#: includes/Admin/FontList.php:244
 msgid "Enable %s"
 msgstr ""
 
-#: includes/Admin/FontList.php:247
-#: includes/Admin/FontView.php:158
+#: includes/Admin/FontList.php:253
+#: includes/Admin/FontView.php:159
 msgid "Edit settings"
 msgstr ""
 
 #. translators: %s: font name.
-#: includes/Admin/FontList.php:254
-#, php-format
+#: includes/Admin/FontList.php:260
 msgid "Delete “%s” and its files?"
 msgstr ""
 
-#: includes/Admin/FontList.php:277
+#: includes/Admin/FontList.php:283
 msgid "Add a Persian font above, or upload your own WOFF2, WOFF, TTF or OTF files."
 msgstr ""
 
-#: includes/Admin/FontList.php:278
+#: includes/Admin/FontList.php:284
 msgid "Upload your own WOFF2, WOFF, TTF or OTF files."
 msgstr ""
 
-#: includes/Admin/FontList.php:279
+#: includes/Admin/FontList.php:285
 msgid "Your library is empty"
 msgstr ""
 
-#: includes/Admin/FontList.php:280
+#: includes/Admin/FontList.php:286
 msgid "Upload a font"
 msgstr ""
 
-#: includes/Admin/FontList.php:295
+#: includes/Admin/FontList.php:301
 msgid "Persian and Arabic fonts"
 msgstr ""
 
 #. translators: %s: font service name.
-#: includes/Admin/FontList.php:297
-#, php-format
+#: includes/Admin/FontList.php:303
 msgid "Free Google Fonts under the SIL Open Font License. These previews load from %s; nothing is added to your site until you select a font."
 msgstr ""
 
-#: includes/Admin/FontList.php:303
+#: includes/Admin/FontList.php:309
 msgid "Serif"
 msgstr ""
 
-#: includes/Admin/FontList.php:304
+#: includes/Admin/FontList.php:310
 msgid "Sans-serif"
 msgstr ""
 
-#: includes/Admin/FontList.php:312
+#: includes/Admin/FontList.php:318
 msgid "خوش آمدید"
 msgstr ""
 
 #. translators: 1: font category, 2: weight range.
-#: includes/Admin/FontList.php:315
-#, php-format
+#: includes/Admin/FontList.php:321
 msgid "%1$s | weights %2$s"
 msgstr ""
 
-#: includes/Admin/FontList.php:318
+#: includes/Admin/FontList.php:324
 msgid "Add selected fonts"
 msgstr ""
 
-#: includes/Admin/FontView.php:29
+#: includes/Admin/FontView.php:30
 msgid "تمام افراد بشر آزاد به دنیا می‌آیند"
 msgstr ""
 
-#: includes/Admin/FontView.php:30
+#: includes/Admin/FontView.php:31
 msgid "تمام افراد بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند. همه دارای عقل و وجدان هستند و باید نسبت به یکدیگر با روح برادری رفتار کنند."
 msgstr ""
 
-#: includes/Admin/FontView.php:31
+#: includes/Admin/FontView.php:32
 msgid "اعداد: ۰۱۲۳۴۵۶۷۸۹ | قیمت: ۲٬۴۵۰٬۰۰۰ تومان | تخفیف ۳۰٪"
 msgstr ""
 
-#: includes/Admin/FontView.php:32
+#: includes/Admin/FontView.php:33
 msgid "زیبایی در سادگی است"
 msgstr ""
 
-#: includes/Admin/FontView.php:35
+#: includes/Admin/FontView.php:36
 msgid "Sphinx of black quartz, judge my vow"
 msgstr ""
 
-#: includes/Admin/FontView.php:36
+#: includes/Admin/FontView.php:37
 msgid "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood."
 msgstr ""
 
-#: includes/Admin/FontView.php:37
+#: includes/Admin/FontView.php:38
 msgid "Numbers: 0123456789 | Price: $1,249.00 | Save 30 percent"
 msgstr ""
 
-#: includes/Admin/FontView.php:38
+#: includes/Admin/FontView.php:39
 msgid "Beauty lives in simplicity"
 msgstr ""
 
-#: includes/Admin/FontView.php:50
+#: includes/Admin/FontView.php:51
 msgid "Thin"
 msgstr ""
 
-#: includes/Admin/FontView.php:51
+#: includes/Admin/FontView.php:52
 msgid "Extra Light"
 msgstr ""
 
-#: includes/Admin/FontView.php:52
+#: includes/Admin/FontView.php:53
 msgid "Light"
 msgstr ""
 
-#: includes/Admin/FontView.php:53
+#: includes/Admin/FontView.php:54
 msgid "Regular"
 msgstr ""
 
-#: includes/Admin/FontView.php:54
+#: includes/Admin/FontView.php:55
 msgid "Medium"
 msgstr ""
 
-#: includes/Admin/FontView.php:55
+#: includes/Admin/FontView.php:56
 msgid "Semibold"
 msgstr ""
 
-#: includes/Admin/FontView.php:56
+#: includes/Admin/FontView.php:57
 msgid "Bold"
 msgstr ""
 
-#: includes/Admin/FontView.php:57
+#: includes/Admin/FontView.php:58
 msgid "Extra Bold"
 msgstr ""
 
-#: includes/Admin/FontView.php:58
+#: includes/Admin/FontView.php:59
 msgid "Black"
 msgstr ""
 
-#: includes/Admin/FontView.php:119
+#: includes/Admin/FontView.php:120
 msgid "Sizes"
 msgstr ""
 
-#: includes/Admin/FontView.php:129
+#: includes/Admin/FontView.php:130
 msgid "Characters"
 msgstr ""
 
-#: includes/Admin/FontView.php:181
+#: includes/Admin/FontView.php:182
 msgid "Style controls"
 msgstr ""
 
-#: includes/Admin/FontView.php:181
+#: includes/Admin/FontView.php:182
 msgid "Reset styles"
 msgstr ""
 
-#: includes/Admin/FontView.php:183
+#: includes/Admin/FontView.php:184
 msgid "Named weight"
 msgstr ""
 
-#: includes/Admin/FontView.php:199
+#: includes/Admin/FontView.php:200
 msgid "This font has a single weight."
 msgstr ""
 
-#: includes/Admin/FontView.php:203
+#: includes/Admin/FontView.php:204
 msgid "No italic files are included, so browsers would only slant the letters."
 msgstr ""
 
-#: includes/Admin/FontView.php:207
+#: includes/Admin/FontView.php:208
 msgid "Size"
 msgstr ""
 
-#: includes/Admin/FontView.php:208
+#: includes/Admin/FontView.php:209
 msgid "Line height"
 msgstr ""
 
-#: includes/Admin/FontView.php:223
+#: includes/Admin/FontView.php:224
 msgid "Type tester"
 msgstr ""
 
-#: includes/Admin/FontView.php:223
+#: includes/Admin/FontView.php:224
 msgid "Preview formatting"
 msgstr ""
 
-#: includes/Admin/FontView.php:224
+#: includes/Admin/FontView.php:225
 msgid "Smaller"
 msgstr ""
 
-#: includes/Admin/FontView.php:226
+#: includes/Admin/FontView.php:227
 msgid "Larger"
 msgstr ""
 
-#: includes/Admin/FontView.php:239
+#: includes/Admin/FontView.php:240
 msgid "Align to start"
 msgstr ""
 
-#: includes/Admin/FontView.php:240
+#: includes/Admin/FontView.php:241
 msgid "Center"
 msgstr ""
 
-#: includes/Admin/FontView.php:241
+#: includes/Admin/FontView.php:242
 msgid "Align to end"
 msgstr ""
 
-#: includes/Admin/FontView.php:242
+#: includes/Admin/FontView.php:243
 msgid "Justify"
 msgstr ""
 
-#: includes/Admin/FontView.php:261
+#: includes/Admin/FontView.php:262
 msgid "Right to left"
 msgstr ""
 
-#: includes/Admin/FontView.php:273
+#: includes/Admin/FontView.php:274
 msgid "Editable preview text"
 msgstr ""
 
-#: includes/Admin/FontView.php:281
+#: includes/Admin/FontView.php:282
 msgid "Copied"
 msgstr ""
 
-#: includes/Admin/FontView.php:282
+#: includes/Admin/FontView.php:283
 msgid "Copy"
 msgstr ""
 
-#: includes/Admin/FontView.php:333
+#: includes/Admin/FontView.php:334
 msgid "CSS family"
 msgstr ""
 
-#: includes/Admin/FontView.php:337
+#: includes/Admin/FontView.php:338
 msgid "Text while loading"
 msgstr ""
 
-#: includes/Admin/FontView.php:341
+#: includes/Admin/FontView.php:342
 msgid "Scripts"
 msgstr ""
 
-#: includes/Admin/FontView.php:343
+#: includes/Admin/FontView.php:344
 msgid "Details"
 msgstr ""
 
 #. translators: 1: number of files, 2: date.
-#: includes/Admin/FontView.php:375
-#, php-format
+#: includes/Admin/FontView.php:376
 msgid "%1$d WOFF2 files, downloaded %2$s"
 msgstr ""
 
-#: includes/Admin/FontView.php:377
+#: includes/Admin/FontView.php:378
 msgid "Served by the CDN"
 msgstr ""
 
-#: includes/Admin/FontView.php:392
+#: includes/Admin/FontView.php:393
+msgid "Block theme: uses the Block Editor list"
+msgstr ""
+
+#: includes/Admin/FontView.php:395
 msgid "Not on this site"
 msgstr ""
 
-#: includes/Admin/FontView.php:394
+#: includes/Admin/FontView.php:397
 msgid "In the font menus"
 msgstr ""
 
-#: includes/Admin/FontView.php:396
+#: includes/Admin/FontView.php:399
 msgid "Turned off"
 msgstr ""
 
-#: includes/Admin/FontView.php:411
+#: includes/Admin/FontView.php:414
 msgid "Change where it appears"
 msgstr ""
 
@@ -1023,69 +1054,190 @@ msgid "Divi and WoodMart already include a custom font uploader, so this plugin 
 msgstr ""
 
 #: includes/Admin/HelpView.php:53
-msgid "Can I change the font of the WordPress admin area?"
+msgid "How do I use a font for my whole site?"
 msgstr ""
 
 #: includes/Admin/HelpView.php:55
-msgid "Yes. Under Settings → WordPress admin, choose any enabled font from your library. It is applied to the dashboard screens and the toolbar. Icons, code fields and the content you edit keep their own fonts."
+msgid "Open Site font, choose a font for the text and one for the headings, and save. Nothing is changed until you do; a new font in the library is only offered, never applied by itself."
 msgstr ""
 
-#: includes/Admin/HelpView.php:60
-msgid "A font does not appear. What should I check?"
+#: includes/Admin/HelpView.php:56
+msgid "On a block theme the choice is saved in the theme's Styles (Appearance → Editor → Styles → Typography), so you can change it there too. On a classic theme PFont adds one small style rule."
+msgstr ""
+
+#: includes/Admin/HelpView.php:57
+msgid "Deactivating PFont takes its fonts out of the theme's Styles so your theme's fonts show again; activating it puts them back."
 msgstr ""
 
 #: includes/Admin/HelpView.php:62
-msgid "The font is enabled and turned on for that editor under “Where it appears”."
-msgstr ""
-
-#: includes/Admin/HelpView.php:63
-msgid "Caching and CSS optimization plugins are cleared, then the page is reloaded."
+msgid "Can I change the font of the WordPress admin area?"
 msgstr ""
 
 #: includes/Admin/HelpView.php:64
+msgid "Yes. Under Settings → WordPress admin, choose any enabled font from your library. It is applied to the dashboard screens and the toolbar. Icons, code fields and the content you edit keep their own fonts."
+msgstr ""
+
+#: includes/Admin/HelpView.php:69
+msgid "A font does not appear. What should I check?"
+msgstr ""
+
+#: includes/Admin/HelpView.php:71
+msgid "The font is enabled and turned on for that editor under “Where it appears”."
+msgstr ""
+
+#: includes/Admin/HelpView.php:72
+msgid "Caching and CSS optimization plugins are cleared, then the page is reloaded."
+msgstr ""
+
+#: includes/Admin/HelpView.php:73
 msgid "Debug mode (under Settings) shows which fonts the last page loaded."
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:24
+#: includes/Admin/IntegrationsView.php:25
 msgid "Where your fonts can appear, and what was found on this site."
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:52
+#: includes/Admin/IntegrationsView.php:57
 msgid "font"
 msgid_plural "fonts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/IntegrationsView.php:68
+#: includes/Admin/IntegrationsView.php:73
 msgid "Active"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:69
+#: includes/Admin/IntegrationsView.php:74
 msgid "Limited"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:70
+#: includes/Admin/IntegrationsView.php:75
 msgid "Unsupported"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:71
+#: includes/Admin/IntegrationsView.php:76
 msgid "Not detected"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:72
+#: includes/Admin/IntegrationsView.php:77
 msgid "Not needed"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:85
+#: includes/Admin/IntegrationsView.php:94
 msgid "Theme Customizer fonts"
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:85
+#: includes/Admin/IntegrationsView.php:94
 msgid "Fonts offered to supported theme Customizers. Kadence lists them; GeneratePress loads them by name."
 msgstr ""
 
-#: includes/Admin/IntegrationsView.php:97
+#: includes/Admin/IntegrationsView.php:106
 msgid "Save Customizer fonts"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:25
+msgid "Use one of your fonts for the text and the headings of your whole site. Nothing changes until you save."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:31
+msgid "No font to choose yet"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:31
+msgid "Add a font to your library first. Only enabled fonts can be the site font."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:45
+msgid "Text"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:45
+msgid "Paragraphs, lists, menus, buttons and forms."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:46
+msgid "Headings"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:46
+msgid "Headings H1 to H6 and post titles."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:53
+msgid "Preview"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:55
+msgid "Simplicity is the soul of beauty"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:57
+msgid "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:65
+msgid "Undo last change"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:68
+msgid "Check my site"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:71
+msgid "Save site font"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:74
+msgid "Blocks, widgets and page builder elements that have their own font keep it. A font you disable or delete stops being the site font, and your theme's font is used again."
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/Admin/SiteFontView.php:88
+msgid "%s · block theme"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:89
+msgid "Saved in the theme's Styles, where you can also change it. WordPress keeps a revision of every change."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:91
+#: includes/Integrations/CustomizerAdapter.php:181
+msgid "Open Styles"
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/Admin/SiteFontView.php:97
+msgid "%s · classic theme"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:98
+msgid "PFont adds one small style rule for body text and headings, on every page and in the Block Editor."
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:117
+msgid "Theme default"
+msgstr ""
+
+#. translators: %s: font name.
+#: includes/Admin/SiteFontView.php:120
+msgid "Keep the font set in Styles (%s)"
+msgstr ""
+
+#. translators: %s: font name.
+#: includes/Admin/SiteFontView.php:179
+msgid "Use “%s” for your whole site?"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:180
+msgid "Text and headings"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:181
+msgid "Headings only"
+msgstr ""
+
+#: includes/Admin/SiteFontView.php:182
+msgid "Not now"
 msgstr ""
 
 #: includes/Core/FontValidator.php:92
@@ -1110,13 +1262,11 @@ msgstr ""
 
 #. translators: 1: family name, 2: suggested alias.
 #: includes/Core/FontValidator.php:263
-#, php-format
 msgid "Another font in your library already uses the CSS family “%1$s”. Use a different alias, for example “%2$s”."
 msgstr ""
 
 #. translators: 1: Google family name.
 #: includes/Core/FontValidator.php:291
-#, php-format
 msgid "Fonts loaded from the CDN must keep their original name (“%1$s”). To use an alias, save with the original name first, then click “Host on this server”."
 msgstr ""
 
@@ -1162,7 +1312,6 @@ msgstr ""
 
 #. translators: %s: size limit, e.g. "10 MB".
 #: includes/Core/FontValidator.php:391
-#, php-format
 msgid "The file is too large. The limit is %s."
 msgstr ""
 
@@ -1176,13 +1325,11 @@ msgstr ""
 
 #. translators: 1: file extension, 2: detected format.
 #: includes/Core/FontValidator.php:413
-#, php-format
 msgid "The file is named .%1$s but its contents are %2$s. Rename or re-export it."
 msgstr ""
 
 #. translators: %s: MIME type reported by the server.
 #: includes/Core/FontValidator.php:431
-#, php-format
 msgid "The server identified this file as %s, which is not a font."
 msgstr ""
 
@@ -1204,7 +1351,6 @@ msgstr ""
 
 #. translators: %d: HTTP status code.
 #: includes/Fonts/GoogleFontsDownloader.php:56
-#, php-format
 msgid "The font service answered with HTTP %d. Check the family name and the selected weights."
 msgstr ""
 
@@ -1227,7 +1373,6 @@ msgstr ""
 #. translators: 1: file name, 2: error.
 #: includes/Fonts/UploadedFonts.php:148
 #: includes/Fonts/UploadedFonts.php:156
-#, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
@@ -1241,13 +1386,11 @@ msgstr ""
 
 #. translators: %s: family.
 #: includes/Integrations/AstraAdapter.php:202
-#, php-format
 msgid "Astra lists “%s” under Google Fonts. Pick it there: PFont serves your local copy and Astra makes no Google request."
 msgstr ""
 
 #. translators: %s: family.
 #: includes/Integrations/AstraAdapter.php:204
-#, php-format
 msgid "Astra already offers “%s” under Google Fonts and loads it itself."
 msgstr ""
 
@@ -1264,20 +1407,27 @@ msgid "Fonts appear in the theme’s Customizer typography controls."
 msgstr ""
 
 #. translators: %s: theme name.
-#: includes/Integrations/CustomizerAdapter.php:49
-#, php-format
+#: includes/Integrations/CustomizerAdapter.php:51
 msgid "Customizer (%s)"
 msgstr ""
 
 #. translators: %s: theme name.
-#: includes/Integrations/CustomizerAdapter.php:149
-#, php-format
+#: includes/Integrations/CustomizerAdapter.php:55
+msgid "Site Editor (%s)"
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/Integrations/CustomizerAdapter.php:176
+msgid "%s is a block theme: choose fonts for the whole site, headings and buttons under Appearance → Editor → Styles → Typography. Every font enabled for the Block Editor is listed there."
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/Integrations/CustomizerAdapter.php:190
 msgid "%s has its own integration above, so this entry is not needed."
 msgstr ""
 
 #. translators: %s: theme name.
-#: includes/Integrations/CustomizerAdapter.php:158
-#, php-format
+#: includes/Integrations/CustomizerAdapter.php:199
 msgid "Your theme (%s) has no supported public font hook, so nothing is added to its Customizer. If the theme has its own custom font upload (Divi and WoodMart do), add the font there. Your fonts still work in the editors and builders listed above."
 msgstr ""
 
@@ -1291,19 +1441,16 @@ msgstr ""
 
 #. translators: %s: family.
 #: includes/Integrations/ElementorAdapter.php:181
-#, php-format
 msgid "Elementor also ships “%s” from Google. Your local copy replaces it in Elementor, so no Google request is made."
 msgstr ""
 
 #. translators: %s: family.
 #: includes/Integrations/ElementorAdapter.php:183
-#, php-format
 msgid "Elementor already ships “%s”, so PFont leaves it in Elementor’s own list. Host it locally to serve it from your server instead."
 msgstr ""
 
 #. translators: %s: group name.
 #: includes/Integrations/ElementorAdapter.php:203
-#, php-format
 msgid "Fonts appear in the typography font list under “%s” and load only on pages that use them."
 msgstr ""
 
@@ -1313,6 +1460,5 @@ msgstr ""
 
 #. translators: 1: minimum PHP version, 2: minimum WordPress version.
 #: pfont.php:51
-#, php-format
 msgid "PFont needs PHP %1$s or newer and WordPress %2$s or newer. It stays inactive until the server is updated."
 msgstr ""

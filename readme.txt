@@ -4,7 +4,7 @@ Tags: fonts, custom fonts, google fonts, elementor, persian
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,17 +24,19 @@ PFont keeps one central font library and adds those fonts to the native font dro
 * Honest integration status screen: every integration shows Active, Limited, Unsupported or Not detected, with the reason.
 * A searchable library that previews every font in your own text, in Persian or Latin, at any size.
 * A type tester for each font: weight, italic, size, line height, alignment and right-to-left, plus a size waterfall, the character set and copyable CSS.
+* Site font: use one of your fonts for the text and the headings of the whole site in one step. Nothing is applied until you choose it: after you add a font, PFont only offers it. On block themes the choice is saved in the theme's Styles, on classic themes as one small style rule, and it can be undone.
 * Optional: use one of your fonts for the WordPress admin area (Settings → WordPress admin). Icons, code fields and the content you edit keep their own fonts.
 
 **Integrations**
 
 * Classic Editor (TinyMCE): font dropdown, fonts preview inside the editor.
 * Block Editor: fonts appear in Typography → Font for every block and in Global Styles. Theme fonts are kept (the list is appended, not replaced).
+* Block themes (Twenty Twenty-Five and other themes built on theme.json): fonts appear in Appearance → Editor → Styles → Typography, so you can set them for the whole site, for headings, buttons and single block types.
 * Elementor: own "PFont" group in every typography control. Elementor's own Google entries are never overwritten by CDN copies.
 * Astra: fonts appear in the Customizer typography controls. Local fonts are never sent to Google.
 * Kadence: fonts appear in the Customizer. GeneratePress: type the family name in its Font Manager; the plugin loads the files.
 
-Themes without a public font hook are reported as unsupported instead of being hacked.
+Classic themes without a public font hook are reported as unsupported instead of being hacked.
 
 Divi and WoodMart are not integrated: both already include their own custom font upload, so add the font there (Divi: the Upload button inside any font menu; WoodMart: Theme Settings → Typography → Custom fonts).
 
@@ -68,21 +70,21 @@ This plugin can connect to one of two font services. Which one is used depends o
 3. Add one of the available fonts on the Library screen, or upload your own under "Add new font".
 4. Choose where each font should appear in the library table, then pick the font in your editor or builder.
 
-== Screenshots ==
-
-1. The font library: every font previewed in your own text, with a privacy notice and one-click self-hosting for CDN fonts.
-2. The type tester for a single font: weight, size, line height, alignment and right-to-left, plus a size waterfall and copyable CSS.
-3. Block Editor: your fonts appear in Typography → Font for every block.
-4. Classic Editor: your fonts appear in the TinyMCE font menu, previewed in their own typeface.
-5. Add a font from Google Fonts or upload your own WOFF2, WOFF, TTF or OTF files.
-6. Integrations: an honest status for every editor and builder, with the reason when something is not supported.
-7. Settings: load fonts only where they are used, choose Google Fonts or Bunny Fonts, and decide what happens on uninstall.
-
 == Frequently Asked Questions ==
 
 = Why is a font I added from Google not in Elementor's "PFont" group? =
 
 Elementor already ships many Google Fonts (including Vazirmatn, Lalezar and Markazi Text). A CDN copy would only duplicate it, so the plugin leaves Elementor's own entry in place and Elementor loads it. If you host the font on your server or upload it, the plugin takes over that entry so Elementor stops requesting it from Google.
+
+= How do I use a font for my whole site? =
+
+Open Settings → PFont → Site font, choose a font for the text and one for the headings, and save. When you add a font, the library also offers it with one click ("Text and headings" or "Headings only"); nothing is applied unless you click.
+
+On a block theme such as Twenty Twenty-Five the choice is saved in the theme's Styles, exactly where Appearance → Editor → Styles → Typography keeps it. You can change it there too, and WordPress keeps a revision. On a classic theme PFont prints one small style rule for body text and headings. Blocks, widgets and page builder elements that have their own font keep it.
+
+= What happens to my site font when I deactivate the plugin? =
+
+On a block theme, PFont takes its fonts out of the theme's Styles when it is deactivated, so the site shows the theme's own fonts instead of a font that is no longer loaded. Activating PFont again puts them back. On a classic theme the style rule simply stops. A font you disable or delete stops being the site font as well.
 
 = Does it slow my site down? =
 
@@ -108,7 +110,36 @@ Nothing, unless you enabled the uninstall options under Settings. Font files and
 
 Yes. Use the `pfont_registered_fonts` filter to add font records, `pfont_cdn_presets` to change the preset list and `pfont_integrations` to add or replace an integration adapter. Every hook is documented in the source with a docblock.
 
+== Screenshots ==
+
+1. The font library: every font previewed in your own text, with a privacy notice and one-click self-hosting for CDN fonts.
+2. Site font: one font for the text and one for the headings of the whole site, with a live preview.
+3. The type tester for a single font: weight, size, line height, alignment and right-to-left, plus a size waterfall and copyable CSS.
+4. Block Editor: your fonts appear in Typography → Font for every block.
+5. Block themes such as Twenty Twenty-Five: your fonts appear in Styles → Typography for the whole site.
+6. Classic Editor: your fonts appear in the TinyMCE font menu, previewed in their own typeface.
+7. Add a font from Google Fonts or upload your own WOFF2, WOFF, TTF or OTF files.
+8. Integrations: an honest status for every editor, builder and theme, with the reason when something is not supported.
+9. Settings: load fonts only where they are used, choose Google Fonts or Bunny Fonts, and decide what happens on uninstall.
+
 == Changelog ==
+
+= 1.6.0 =
+* New: Site font. Choose one of your fonts for the text and the headings of the whole site under Settings → PFont → Site font, with a live preview in Persian and Latin.
+* New: after you add a font, the library offers it as the site font ("Text and headings", "Headings only" or "Not now"). Nothing is applied unless you click.
+* Block themes: the site font is saved in the theme's Styles (Appearance → Editor → Styles → Typography), so it can be changed there and WordPress keeps a revision. A font chosen in Styles that is not from PFont is kept unless you replace it.
+* Classic themes: one small style rule for body text, form fields and headings, on the front end and in the Block Editor canvas.
+* "Undo last change" on the Site font screen.
+* A font that is disabled, deleted or taken out of the Block Editor list stops being the site font, with a notice, so the site never points to a missing font.
+* Deactivating the plugin takes its fonts out of the theme's Styles; activating it again puts them back.
+* Library: a "Site font" badge marks the fonts in use.
+* "Check my site" loads your home page the way a visitor does and confirms the site font is used. After every save the same check runs, and a warning explains what to do when a cache still serves an older copy.
+* Block Editor and block themes: PFont now adds its fonts to the theme's font list after other plugins, so a plugin that replaces that list (for example a Persian preset or font plugin) no longer removes them. On block themes the site font's CSS variable is also defined as a fallback, so the font never falls back to the browser's default.
+
+= 1.5.1 =
+* Block themes: on Twenty Twenty-Five and other block themes, Integrations now shows "Site Editor" as active, with a link to Appearance → Editor → Styles → Typography, instead of an "Unsupported" Customizer entry. Your fonts were already available there; only the status was wrong.
+* The "Theme Customizer fonts" section is hidden on block themes, because they have no Customizer font settings. The font screens explain that a block theme uses the Block Editor list.
+* Readme: screenshots and a FAQ entry on setting a site-wide font in a block theme.
 
 = 1.5.0 =
 * Removed the "Custom stylesheet URL" field. Loading a stylesheet from an arbitrary address is not allowed in the plugin directory. Fonts come from Google Fonts or Bunny Fonts, are hosted on your server, or are uploaded. A font that was saved with a custom URL is kept but disabled; open it and choose a Google font or upload its files.
@@ -154,6 +185,12 @@ Yes. Use the `pfont_registered_fonts` filter to add font records, `pfont_cdn_pre
 * First release.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+New Site font screen: use one of your fonts for the whole site in one step. Nothing changes on your site until you choose a font.
+
+= 1.5.1 =
+Block themes such as Twenty Twenty-Five are now reported as supported, with a direct link to Styles → Typography. Nothing to migrate.
 
 = 1.5.0 =
 The custom stylesheet URL field is gone and all stored data moves to prefixed option names (done automatically). Fonts chosen in the Block Editor must be picked again. Old `ucf_*` hook names no longer fire.

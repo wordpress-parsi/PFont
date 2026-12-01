@@ -345,3 +345,21 @@
 .pfont-app .pfont-card__desc { margin: 0 0 16px; max-inline-size: 70ch; color: var(--pfont-muted); font-size: 13px; }
 .pfont-card .pfont-files-new:first-of-type { margin-block-start: 0; }
 
+.pfont-app .pfont-int__link { margin: 6px 0 0; }
+.pfont-app .pfont-int__link a { font-weight: 600; text-decoration: none; color: var(--pfont-accent); }
+.pfont-app .pfont-int__link a:hover { color: var(--pfont-accent-hover); text-decoration: underline; }
+/* Site font */
+.pfont-app .pfont-btn--link { border-color: transparent; background: transparent; color: var(--pfont-muted); font-weight: 500; }
+.pfont-app .pfont-btn--link:hover, .pfont-app .pfont-btn--link:focus { border-color: transparent; background: var(--pfont-hover); color: var(--pfont-ink); }
+.pfont-callout--suggest { border-color: var(--pfont-accent); box-shadow: 0 0 0 3px var(--pfont-accent-soft); }
+.pfont-callout__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pfont-card__foot--split { justify-content: space-between; align-items: center; gap: 12px; }
+.pfont-site-preview { margin-block-start: 24px; padding: 20px 24px; border: 1px solid var(--pfont-hair); border-radius: var(--pfont-radius-sm); background: var(--pfont-wash); }
+.pfont-app .pfont-site-preview__label { margin: 0 0 12px; color: var(--pfont-faint); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.pfont-site-preview__h { margin: 0 0 6px; color: var(--pfont-ink); font-size: 28px; font-weight: 700; line-height: 1.3; }
+.pfont-app .pfont-site-preview__p { margin: 0 0 18px; color: var(--pfont-text); font-size: 16px; line-height: 1.75; }
+.pfont-app .pfont-site-preview__p:last-child { margin-block-end: 0; }
+.pfont-site-preview [dir="rtl"] { text-align: right; }
+.pfont-app a.pfont-badge--site { border-color: transparent; background: var(--pfont-accent-soft); color: var(--pfont-accent); text-decoration: none; }
+.pfont-app .pfont-note { margin: 14px 0 0; color: var(--pfont-faint); font-size: 13px; }
+.pfont-card__foot-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

@@ -147,7 +147,7 @@ final class AdminPage {
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'fonts';
 		$font = isset( $_GET['font'] ) ? sanitize_key( wp_unslash( $_GET['font'] ) ) : '';
 		// phpcs:enable
-		$views = array( 'fonts', 'font', 'edit', 'integrations', 'settings', 'help' );
+		$views = array( 'fonts', 'font', 'edit', 'site', 'integrations', 'settings', 'help' );
 		if ( Settings::get( 'debug' ) ) {
 			$views[] = 'debug';
 		}
@@ -158,7 +158,13 @@ final class AdminPage {
 		self::render_sidebar( $current );
 		echo '<main class="pfont-main"><hr class="wp-header-end">';
 		self::render_notices();
+		if ( 'fonts' === $tab || 'font' === $tab ) {
+			SiteFontView::render_suggestion( $tab );
+		}
 		switch ( $tab ) {
+			case 'site':
+				SiteFontView::render();
+				break;
 			case 'font':
 				FontView::render();
 				break;
@@ -192,6 +198,7 @@ final class AdminPage {
 		$items = array(
 			'fonts'        => array( __( 'Library', 'pfont' ), 'fonts', count( FontRegistry::all() ) ),
 			'edit'         => array( __( 'Add new font', 'pfont' ), 'plus', null ),
+			'site'         => array( __( 'Site font', 'pfont' ), 'type', null ),
 			'integrations' => array( __( 'Integrations', 'pfont' ), 'plug', null ),
 			'settings'     => array( __( 'Settings', 'pfont' ), 'sliders', null ),
 		);
