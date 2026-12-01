@@ -1,5 +1,5 @@
 === PFont ===
-Contributors: wordpress-parsi
+Contributors: wordpress-parsi, man4toman, saeedfard
 Tags: fonts, custom fonts, google fonts, elementor, persian
 Requires at least: 6.4
 Tested up to: 7.1
